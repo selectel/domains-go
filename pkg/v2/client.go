@@ -69,9 +69,13 @@ func (c *Client) prepareRequest(
 		request.Header = c.defaultHeaders.Clone()
 	}
 
+	if body != nil {
+		request.Header.Set("Content-Type", "application/json")
+	}
+
 	if extraHeaders != nil {
 		for key, value := range *extraHeaders {
-			request.Header.Add(key, value)
+			request.Header.Set(key, value)
 		}
 	}
 
